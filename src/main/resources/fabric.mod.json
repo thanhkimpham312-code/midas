@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "midas",
+  "version": "${version}",
+  "name": "Midas - Loi Nguyen Hoang Kim",
+  "description": "An original Midas-themed gold transmutation gauntlet for Minecraft Fabric 1.21.11.",
+  "authors": ["Midas Mod Project"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {"main": ["vn.midas.MidasMod"]},
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
