@@ -1,33 +1,37 @@
-# MIDAS — Lời Nguyền Hoàng Kim v0.4.0
+# MIDAS — Lời Nguyền Hoàng Kim v0.5.0
 
 **Minecraft Java 1.21.11 • Fabric Loader 0.19.5 • Fabric API 0.141.6+1.21.11**
 
-Mod Fabric độc lập với **Găng Tay Midas** dùng vô hạn.
+## Cách dùng
+1. Chế tạo Găng Tay Midas, đặt vào **ô tay phụ** (phím F).
+2. Không cần cầm ở tay chính: găng tay **ẩn khi nhân vật cầm**, nhưng vẫn có biểu tượng trong túi đồ/ô phụ.
+3. **Đi trên mặt đất:** hàng khối dưới chân và ngay phía trước biến thành vàng **rộng đúng 3 khối** theo hướng di chuyển.
+4. **Đi trên không:** tự tạo cầu vàng rộng **3 khối**.
+5. **Nhảy lên:** tự tạo sàn vàng dưới chân để đáp xuống rồi nhảy tiếp, leo lên cao liên tục.
+6. **Chuột phải** với găng tay ở ô phụ:
+   - Nhắm khối bình thường (bao gồm khối có đồ như rương) → biến thành khối vàng. Đồ chứa trong rương sẽ rơi ra ngoài.
+   - Nhắm vào nước/lava → thay khối chất lỏng bằng vàng.
+   - Nhắm động vật, quái vật, người chơi (khi PvP cho phép), thuyền hoặc vật thể → biến thành khối vàng. Các sinh vật trở thành **khối vàng**, chưa phải tượng giữ nguyên hình.
+   - Nhắm vào không khí → tạo một khối vàng mới.
+7. **Không giới hạn số lần sử dụng** và không mất độ bền.
 
-## Tính năng
-- **Cầm găng tay và nhảy:** tự tạo khối vàng dưới chân khi nhảy đủ cao. Đáp xuống rồi nhảy tiếp để leo lên bằng tháp vàng.
-- **Cầm găng tay đi ra mép vực:** tự tạo cầu vàng phía trước dưới chân, giúp đi trên không.
-- Chuột phải vào khối thường: biến thành khối vàng (không phá rương, bedrock, chất lỏng).
-- Chuột phải vào sinh vật sống: biến sinh vật thành khối vàng; với người chơi khác phải được phép PvP. Người chơi Creative/Spectator được bảo vệ.
-- Chuột phải vào không khí: tạo vàng lơ lửng phía trước; Shift + chuột phải khi nhảy ưu tiên tạo khối dưới chân.
-- Không mất độ bền, không tốn nguyên liệu; các thao tác chuột phải có hồi chiêu ngắn để tránh vô tình bấm liên tục.
-
-**Lưu ý:** Sinh vật hóa thành *khối vàng*, chưa phải tượng giữ nguyên hình dạng.
+### Giới hạn an toàn
+- Không thay bedrock và những khối bất hoại, không vượt bảo vệ vùng đất/quyền máy chủ.
+- Đường vàng tự động không thay rương hoặc các khối có block entity để tránh mất đồ.
+- Người chơi Creative/Spectator được bảo vệ khỏi chuyển hóa; PvP phải được bật.
+- Bản build được kiểm tra biên dịch tự động nhưng tính năng gameplay cần thử trực tiếp trong Minecraft.
 
 ## Chế tạo
-G = khối vàng; N = Nether Star.
+G = khối vàng, N = Nether Star.
 ```
 GGG
 GNG
 GGG
 ```
 
-Lệnh thử: `/give @s midas:midas_gauntlet`
+Lệnh thử: `/give @s midas:midas_gauntlet`.
 
 ## Build
 Dùng Java 25 và Gradle 9.7.1: `gradle clean build --no-daemon`.
-Tệp đầu ra: `build/libs/midas-fabric-0.4.0.jar`.
-
-Trên GitHub, vào **Actions → Build Midas Fabric Mod → lần chạy thành công → Artifacts** để lấy JAR.
-
-**Trạng thái:** Đang chờ GitHub Actions xác thực biên dịch và chạy thử trong Minecraft.
+JAR: `build/libs/midas-fabric-0.5.0.jar`.
+Trên GitHub: Actions → Build Midas Fabric Mod → lần build thành công → Artifacts.
