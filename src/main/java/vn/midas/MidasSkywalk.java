@@ -89,10 +89,15 @@ public final class MidasSkywalk {
 
         if (moveSq < MIN_MOVE_SQUARED || moveSq > 4.0) return;
 
-        int floorY = (int) Math.floor(current.y - .10);
-        if (Math.abs(current.y - (floorY + 1.0)) > .30) return;
+        // Use the actual block touched by the feet, not a presumed full
+        // block at feetY - 1: slabs, stairs, carpets, farmland and snow
+        // support the player at fractional Y levels.
+        BlockPos underFeet = BlockPos.containing(current.x, current.y - 0.035, current.z);
+        int floorY = underFeet.getY();
 
-        BlockPos underFeet = BlockPos.containing(current.x, floorY, current.z);
+        if (player.onGround() && !raiseToGoldSurface(level, player, gauntlet, underFeet))
+            return;
+
         Direction direction = directionFromMotion(dx, dz);
 
         // Sneaking at the edge of a GOLDEN bridge descends one block at a time.
@@ -116,6 +121,34 @@ public final class MidasSkywalk {
         // While Shift is held, do not extend the same-height bridge in front:
         // that would block the downward stairway.
         if (!player.isShiftKeyDown()) paintRow(level, player, gauntlet, ahead, axis);
+    }
+
+    /**
+     * A player standing on a half-height or thin block intersects the space
+     * occupied by a FULL gold cube. Move them safely onto the future top
+     * surface before replacing that support with gold.
+     */
+    private static boolean raiseToGoldSurface(ServerLevel level,
+            ServerPlayer player, ItemStack gauntlet, BlockPos underFeet) {
+        BlockState support = level.getBlockState(underFeet);
+        if (support.isAir() || support.is(Blocks.GOLD_BLOCK)) return true;
+
+        double rise = underFeet.getY() + 1.0 - player.getY();
+        if (rise <= 0.025) return true; // Already standing at full cube height.
+        if (rise > 1.0 || support.hasBlockEntity()
+                || support.getDestroySpeed(level, underFeet) < 0
+                || !mayEdit(level, player, gauntlet, underFeet)) return false;
+
+        // Don't teleport the player into a ceiling or someone else's block.
+        AABB destination = player.getBoundingBox().move(0, rise, 0);
+        if (!level.noCollision(player, destination)) return false;
+
+        player.teleportTo(level, player.getX(), player.getY() + rise, player.getZ(),
+                Set.of(), player.getYRot(), player.getXRot(), false);
+        player.setDeltaMovement(Vec3.ZERO);
+        player.fallDistance = 0;
+        LAST_POSITION.put(player.getUUID(), player.position());
+        return true;
     }
 
     private static boolean tryDescend(ServerLevel level, ServerPlayer player,

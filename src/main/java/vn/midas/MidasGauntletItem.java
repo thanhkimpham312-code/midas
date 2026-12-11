@@ -65,6 +65,20 @@ public final class MidasGauntletItem extends Item {
         if (level.isClientSide()) return InteractionResult.SUCCESS;
 
         ServerLevel server = (ServerLevel) level;
+        // Slabs, carpets, stairs and thin blocks can overlap the feet when
+        // replaced with a solid gold cube. Safely raise the player if needed.
+        if (player.getBoundingBox().intersects(new AABB(pos))) {
+            double rise = pos.getY() + 1.0 - player.getY();
+            if (rise <= 0 || rise > 1.0 || !player.onGround()
+                    || !server.noCollision(player, player.getBoundingBox().move(0, rise, 0)))
+                return InteractionResult.FAIL;
+            if (player instanceof net.minecraft.server.level.ServerPlayer sp) {
+                sp.teleportTo(server, sp.getX(), sp.getY() + rise, sp.getZ(),
+                        java.util.Set.of(), sp.getYRot(), sp.getXRot(), false);
+                sp.setDeltaMovement(Vec3.ZERO);
+                sp.fallDistance = 0.0f;
+            }
+        }
         // Preserve contents of chests/barrels/shulkers when transmuting containers.
         BlockEntity blockEntity = server.getBlockEntity(pos);
         if (blockEntity instanceof Container inventory)
@@ -116,6 +130,20 @@ public final class MidasGauntletItem extends Item {
 
         Vec3 eye = player.getEyePosition();
         Vec3 end = eye.add(player.getLookAngle().scale(5.0));
+        // Shape-independent voxel scanning lets the golden touch work even
+        // when the ray clips through empty space WITHIN a thin/slab/stair
+        // block. Stop at the first occupied voxel rather than transmuting
+        // objects hidden behind walls.
+        BlockPos last = null;
+        for (double distance = 0.20; distance <= 5.0; distance += 0.10) {
+            Vec3 point = eye.add(player.getLookAngle().scale(distance));
+            BlockPos candidate = BlockPos.containing(point.x, point.y, point.z);
+            if (candidate.equals(last)) continue;
+            last = candidate;
+            BlockState state = level.getBlockState(candidate);
+            if (!state.isAir() || !level.getFluidState(candidate).isEmpty())
+                return transmuteBlock(level, player, stack, candidate, player.getDirection());
+        }
         // Fluids must also be targetable with the golden touch.
         HitResult rayHit = level.clip(new ClipContext(eye, end,
                 ClipContext.Block.OUTLINE, ClipContext.Fluid.ANY, player));
