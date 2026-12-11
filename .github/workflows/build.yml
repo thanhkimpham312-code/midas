@@ -25,6 +25,6 @@ jobs:
       - name: Upload mod JAR
         uses: actions/upload-artifact@v4
         with:
-          name: midas-fabric-1.21.11-0.5.0
-          path: build/libs/midas-fabric-0.5.0.jar
+          name: midas-fabric-1.21.11-0.6.0
+          path: build/libs/midas-fabric-0.6.0.jar
           if-no-files-found: error

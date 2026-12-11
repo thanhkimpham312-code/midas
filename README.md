@@ -1,28 +1,21 @@
-# MIDAS — Lời Nguyền Hoàng Kim v0.5.0
+# MIDAS — Lời Nguyền Hoàng Kim v0.6.0
 
 **Minecraft Java 1.21.11 • Fabric Loader 0.19.5 • Fabric API 0.141.6+1.21.11**
 
-## Cách dùng
-1. Chế tạo Găng Tay Midas, đặt vào **ô tay phụ** (phím F).
-2. Không cần cầm ở tay chính: găng tay **ẩn khi nhân vật cầm**, nhưng vẫn có biểu tượng trong túi đồ/ô phụ.
-3. **Đi trên mặt đất:** hàng khối dưới chân và ngay phía trước biến thành vàng **rộng đúng 3 khối** theo hướng di chuyển.
-4. **Đi trên không:** tự tạo cầu vàng rộng **3 khối**.
-5. **Nhảy lên:** tự tạo sàn vàng dưới chân để đáp xuống rồi nhảy tiếp, leo lên cao liên tục.
-6. **Chuột phải** với găng tay ở ô phụ:
-   - Nhắm khối bình thường (bao gồm khối có đồ như rương) → biến thành khối vàng. Đồ chứa trong rương sẽ rơi ra ngoài.
-   - Nhắm vào nước/lava → thay khối chất lỏng bằng vàng.
-   - Nhắm động vật, quái vật, người chơi (khi PvP cho phép), thuyền hoặc vật thể → biến thành khối vàng. Các sinh vật trở thành **khối vàng**, chưa phải tượng giữ nguyên hình.
-   - Nhắm vào không khí → tạo một khối vàng mới.
-7. **Không giới hạn số lần sử dụng** và không mất độ bền.
+## Cách chơi
+1. Đặt **Găng Tay Midas** vào ô tay phụ (phím F). Găng tay ẩn trên tay nhân vật, nhưng vẫn có biểu tượng trong túi đồ.
+2. **Đi trên đất:** mặt đất tự biến thành đường vàng **rộng 3 block**.
+3. **Đi trên không:** vàng xuất hiện thành cầu rộng **3 block** dưới chân.
+4. **Nhảy:** vàng xuất hiện ở dưới để bạn liên tục nhảy lên cao.
+5. **Giữ Shift + tiến lên tại mép đường vàng:** Midas tạo một hàng vàng thấp hơn **1 block**, chuyển bạn xuống đúng vị trí bậc đó; tiếp tục đi để xuống từng bậc. Thả Shift để đi ngang trở lại. Bậc rộng 3 block.
+6. **Rơi khỏi cầu:** khi rơi ngoài ý muốn và vẫn đeo Midas, một sàn vàng rộng 3 block xuất hiện bên dưới để đỡ, đồng thời giảm nguy cơ nhận sát thương rơi.
+7. **Chuột phải:** hóa vàng khối, chất lỏng, sinh vật/vật thể hoặc không khí (theo quyền tương tác và luật PvP của máy chủ).
+8. Tất cả năng lực **không tốn độ bền, không giới hạn lượt dùng**.
 
-### Giới hạn an toàn
-- Không thay bedrock và những khối bất hoại, không vượt bảo vệ vùng đất/quyền máy chủ.
-- Đường vàng tự động không thay rương hoặc các khối có block entity để tránh mất đồ.
-- Người chơi Creative/Spectator được bảo vệ khỏi chuyển hóa; PvP phải được bật.
-- Bản build được kiểm tra biên dịch tự động nhưng tính năng gameplay cần thử trực tiếp trong Minecraft.
+**Lưu ý:** Người chơi xuống bậc tự động bằng dịch chuyển nhỏ một block vì Shift trong Minecraft gốc ngăn bước qua mép. Để tránh vô tình đào xuyên địa hình, chế độ xuống chỉ hoạt động khi đang đứng trên **khối vàng**, phía trước trống hoặc là cầu vàng trên không vừa được chính mod tạo. Không xuyên tường, không phá khối bất hoại, không vượt quyền xây dựng.
 
 ## Chế tạo
-G = khối vàng, N = Nether Star.
+G = khối vàng, N = Nether Star:
 ```
 GGG
 GNG
@@ -31,7 +24,9 @@ GGG
 
 Lệnh thử: `/give @s midas:midas_gauntlet`.
 
-## Build
-Dùng Java 25 và Gradle 9.7.1: `gradle clean build --no-daemon`.
-JAR: `build/libs/midas-fabric-0.5.0.jar`.
-Trên GitHub: Actions → Build Midas Fabric Mod → lần build thành công → Artifacts.
+## Biên dịch
+Java 25, Gradle 9.7.1: `gradle clean build --no-daemon`.
+File JAR: `build/libs/midas-fabric-0.6.0.jar`.
+GitHub Actions: Build Midas Fabric Mod → successful run → Artifacts.
+
+*Build thành công không đồng nghĩa đã xác nhận hành vi trong Minecraft; nên thử trên thế giới sao lưu trước.*
